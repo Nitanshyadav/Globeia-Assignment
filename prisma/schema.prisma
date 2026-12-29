@@ -1,12 +1,31 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
+  url      = "file:./dev.db"
+}
+
+model Order {
+  reference    String    @id
+  customerName String
+  email        String
+  service      String
+  receivedOn   String
+  stage        String
+  stageSince   String
+  neededBy     String?
+  heldFrom     String?
+  holdReason   String?
+  history      History[]
+}
+
+model History {
+  id       Int      @id @default(autoincrement())
+  orderRef String
+  order    Order    @relation(fields: [orderRef], references: [reference])
+  change   String
+  actor    String
+  at       DateTime @default(now())
 }
