@@ -15,3 +15,11 @@ table { border: none; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 1
 tbody tr:hover { background: #f0f6ff; }
 ol, ul { padding-left: 24px; }
 li { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+.back { display: inline-block; margin: 16px 0 0 16px; padding: 8px 16px; background: #12344d; color: white; border-radius: 8px; text-decoration: none; font-weight: 600; }
+.home { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.home table { width: 100%; margin: 24px auto; background: white; border-collapse: collapse; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+.home th { background: #12344d; color: white; text-align: center; padding: 14px; border: none; }
+.home td { text-align: center; padding: 14px; border: none; border-bottom: 1px solid #e5eaf0; }
+.home tbody tr:nth-child(even) { background: #f8fafc; }
+.home tbody tr:hover { background: #e8f1fd; }
+.home h2 { text-align: center; margin: 40px 0 0; }

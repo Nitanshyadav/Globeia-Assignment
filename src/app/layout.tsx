@@ -7,9 +7,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <nav>
-          <a href="/orders">Orders</a>
-          <a href="/today">Today&apos;s 10</a>
-          <a href="/status">Customer status</a>
+          <a href="/" className="back">← Home</a>
         </nav>
         {children}
       </body>

@@ -3,6 +3,7 @@
 ## How to run (Node 20.19 or newer)
 
 ```bash
+Staff password: papertrail123
 npm install     # also creates the database and adds the sample orders
 npm test
 npm run dev
@@ -53,7 +54,7 @@ One thing it got wrong: it gave me an install command without a Vitest version, 
 
 ## What's not finished
 
-- There is no login, so anyone can open the staff pages and use the API.
+- Login is one shared password, not individual accounts
 - There is no limit on how many times someone can try the customer status page.
 - The API route has no automated tests.
 - On-hold orders are listed separately but not ranked.
