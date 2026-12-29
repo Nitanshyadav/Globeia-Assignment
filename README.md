@@ -1,60 +1,61 @@
 # PaperTrail order tracker
 
-## Run (Node 20.19+)
+## How to run (Node 20.19 or newer)
 
 ```bash
-npm install     # creates the database and loads the sample data
+npm install     # also creates the database and adds the sample orders
 npm test
 npm run dev
 ```
 
-Pages: `/orders`, `/today`, `/status` on http://localhost:3000.
-"Today" is fixed at 2027-01-11. Change `TODAY` in `src/lib/dates.ts`.
+Then open http://localhost:3000 and go to `/orders`, `/today` or `/status`.
 
-## Choices where rules or data were unclear
+I fixed "today" as 11 January 2027. You can change `TODAY` in `src/lib/dates.ts`.
 
-- Holds do not pause the due date.
-- Weekend orders start counting on Monday.
-- Emails are trimmed and lowercased.
-- PT-1009 has no hold reason. It shows "Reason missing". New holds need one.
-- PT-1007 and PT-1008 are flagged as possible duplicates, not merged.
-- `neededBy` affects Today's 10, but not the Late or At risk labels.
-- Customers never see hold reasons, staff names or history.
-- History uses the fixed date with the real UTC time.
+## Decisions I made where things were unclear
+
+- Putting an order on hold doesn't stop the clock, so it can still become late.
+- For orders received on a weekend, I start counting from Monday.
+- I remove extra spaces from emails and make them lowercase.
+- PT-1009 was on hold without a reason, so I show "Reason missing". For new holds, a reason is compulsory.
+- PT-1007 and PT-1008 look the same. I didn't merge them, I only marked them as possible duplicates.
+- The "needed by" date changes the order in Today's 10, but not the Late or At risk labels.
+- Customers can't see hold reasons, staff names or history.
+- History entries use the fixed date with the actual time in UTC.
 
 ## Part 2: Today's 10
 
-It skips delivered and held orders. Each order's target is the earlier of
-our due date and the customer's needed-by date. First come orders targeted
-today or within 2 working days, because work now may still save them.
-Next come missed targets, oldest first, then everything else.
+I leave out delivered and on-hold orders. For the rest, I take whichever is earlier: our due date or the date the customer needs the document.
 
-It picks badly when 10 or more orders are urgent: a very late customer is
-never picked and keeps waiting. It also ignores stage, so it may choose an
-order that cannot possibly finish in time.
+Orders targeted for today or the next 2 working days come first, because we may still finish them in time. After that come the ones already missed, oldest first, and then everything else.
 
-Before building more I would ask: What can your team move forward in a day,
-and which stages are waiting on someone else? Is a missed order worse than
-one about to be missed?
+Where it can go wrong: if 10 or more orders are urgent, a customer who is already very late never gets picked. It also doesn't look at the stage, so it may pick an order that can't be finished in time anyway.
 
-## New tool: Prisma
+Before building more, I would ask her:
 
-How I learned it: [your words]
-What confused me: [your words]
+- What can your team actually move forward in one day?
+- Which stages depend on someone outside the team?
+- Which is worse, an order already missed or one about to be missed?
+
+## New tool I used: Prisma
+
+I hadn't used Prisma before. I learned it by building this project with Claude's help: I added the schema and seed code, ran the Prisma commands, checked the data in Prisma Studio and fixed the errors I got.
+
+Problem i faced is i downloaded new version of Prisma that was not accepting the command so installed version 6.
 
 ## How I used AI
 
-I used Claude for the plan, most of the code, the tests, this README draft
-and debugging.
-What I checked: [only what you really checked]
-What it got wrong: it gave an install command without a Vitest version,
-which failed with a dependency conflict. I pinned Vitest 3.
+I used Claude for planning, most of the code and tests, a draft of this README and fixing errors.
 
-## Unfinished and next steps
+What I checked: [write only what you really checked]
 
-- No login: staff pages and the API are open.
-- No limit on customer lookup attempts.
-- No automated tests for the API route itself.
-- On-hold orders are listed separately and are not ranked.
+One thing it got wrong: it gave me an install command without a Vitest version, and the install failed because of a version conflict. I fixed it by using Vitest 3.
 
-Time spent: [hours]
+## What's not finished
+
+- There is no login, so anyone can open the staff pages and use the API.
+- There is no limit on how many times someone can try the customer status page.
+- The API route has no automated tests.
+- On-hold orders are listed separately but not ranked.
+
+Time spent: 5 hours

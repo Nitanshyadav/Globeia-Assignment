@@ -46,7 +46,7 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
               <td>{o.stage}{o.stage === "ON_HOLD" && <div>{o.holdReason ?? "Reason missing"}</div>}</td>
               <td>{o.due}</td>
               <td>{o.neededBy ?? "-"}</td>
-              <td>{o.status}</td>
+              <td><span className={`badge ${o.status}`}>{o.status.replace("_", " ")}</span></td>
               <td><Actions reference={o.reference} stage={o.stage} /></td>
               <td>
                 <details>
