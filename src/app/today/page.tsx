@@ -8,8 +8,8 @@ export default async function Today() {
   const held = all.filter((o) => o.stage === "ON_HOLD");
 
   return (
-    <main style={{ padding: 16 }}>
-      <h1>Today&apos;s 10</h1>
+    <main className="home">
+  <section className="hero"><h1>🎯 Today&apos;s 10</h1><p>What to work on first.</p></section>
       <ol>
         {pickTen(all).map((o) => (
           <li key={o.reference}>{o.reference}, {o.customerName}, {o.stage}: {o.why} (target {o.target})</li>

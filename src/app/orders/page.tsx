@@ -19,9 +19,9 @@ export default async function Orders({ searchParams }: { searchParams: Promise<{
     .sort((a, b) => a.due.localeCompare(b.due));
 
   return (
-    <main style={{ padding: 16 }}>
-      <h1>Orders</h1>
-      <form>
+    <main className="home">
+  <section className="hero"><h1>📋 Orders</h1><p>View, filter and update orders.</p></section>
+      <form className="panel">
         <select name="stage" defaultValue={stage ?? ""}>
           <option value="">All stages</option>
           {[...STAGES, "ON_HOLD"].map((s) => <option key={s}>{s}</option>)}
