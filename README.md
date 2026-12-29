@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PaperTrail order tracker
 
-## Getting Started
-
-First, run the development server:
+## Run (Node 20.19+)
 
 ```bash
+npm install     # creates the database and loads the sample data
+npm test
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Pages: `/orders`, `/today`, `/status` on http://localhost:3000.
+"Today" is fixed at 2027-01-11. Change `TODAY` in `src/lib/dates.ts`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Choices where rules or data were unclear
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Holds do not pause the due date.
+- Weekend orders start counting on Monday.
+- Emails are trimmed and lowercased.
+- PT-1009 has no hold reason. It shows "Reason missing". New holds need one.
+- PT-1007 and PT-1008 are flagged as possible duplicates, not merged.
+- `neededBy` affects Today's 10, but not the Late or At risk labels.
+- Customers never see hold reasons, staff names or history.
+- History uses the fixed date with the real UTC time.
 
-## Learn More
+## Part 2: Today's 10
 
-To learn more about Next.js, take a look at the following resources:
+It skips delivered and held orders. Each order's target is the earlier of
+our due date and the customer's needed-by date. First come orders targeted
+today or within 2 working days, because work now may still save them.
+Next come missed targets, oldest first, then everything else.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+It picks badly when 10 or more orders are urgent: a very late customer is
+never picked and keeps waiting. It also ignores stage, so it may choose an
+order that cannot possibly finish in time.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Before building more I would ask: What can your team move forward in a day,
+and which stages are waiting on someone else? Is a missed order worse than
+one about to be missed?
 
-## Deploy on Vercel
+## New tool: Prisma
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+How I learned it: [your words]
+What confused me: [your words]
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How I used AI
+
+I used Claude for the plan, most of the code, the tests, this README draft
+and debugging.
+What I checked: [only what you really checked]
+What it got wrong: it gave an install command without a Vitest version,
+which failed with a dependency conflict. I pinned Vitest 3.
+
+## Unfinished and next steps
+
+- No login: staff pages and the API are open.
+- No limit on customer lookup attempts.
+- No automated tests for the API route itself.
+- On-hold orders are listed separately and are not ranked.
+
+Time spent: [hours]
