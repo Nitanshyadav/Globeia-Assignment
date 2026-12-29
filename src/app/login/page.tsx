@@ -12,7 +12,7 @@ async function login(form: FormData) {
 export default async function Login({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;
   return (
-    <main className="home">
+    <main className="home login">
       <section className="hero"><h1>Staff login</h1></section>
       <form action={login} className="panel">
         <input name="password" type="password" placeholder="Password" required />{" "}

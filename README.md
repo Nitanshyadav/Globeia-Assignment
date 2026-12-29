@@ -3,7 +3,8 @@
 ## How to run (Node 20.19 or newer)
 
 ```bash
-Staff password: papertrail123
+Demo Staff password: papertrail123
+
 npm install     # also creates the database and adds the sample orders
 npm test
 npm run dev
