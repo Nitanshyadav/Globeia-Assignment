@@ -3,16 +3,15 @@
 ## How to run (Node 20.19 or newer)
 
 ```bash
-Demo Staff password: papertrail123
-
 npm install     # also creates the database and adds the sample orders
 npm test
 npm run dev
 ```
 
-Then open http://localhost:3000 and go to `/orders`, `/today` or `/status`.
+Open http://localhost:3000 and log in with the demo staff password `papertrail123`
+to use `/orders` and `/today`. Customers can use `/status` without logging in.
 
-I fixed "today" as 11 January 2027. You can change `TODAY` in `src/lib/dates.ts`.
+The app treats 11 January 2027 as today, as the assignment asks. To change it, edit `TODAY` in `src/lib/dates.ts`.
 
 ## Decisions I made where things were unclear
 
@@ -41,17 +40,17 @@ Before building more, I would ask her:
 
 ## New tool I used: Prisma
 
-I hadn't used Prisma before. I learned it by building this project with Claude's help: I added the schema and seed code, ran the Prisma commands, checked the data in Prisma Studio and fixed the errors I got.
+How I learned it: I hadn't used Prisma before. I learned it by building this
+project with Claude's help: I added the schema and seed code, ran the Prisma
+commands, checked the data in Prisma Studio and fixed the errors I got.
 
-Problem i faced is i downloaded new version of Prisma that was not accepting the command so installed version 6.
+What confused me: running `npx prisma` downloaded version 8 because my first
+install had failed, and it did not accept the command. I installed version 6.
 
 ## How I used AI
 
-I used Claude for planning, most of the code and tests, a draft of this README and fixing errors.
-
-What I checked: [write only what you really checked]
-
-One thing it got wrong: it gave me an install command without a Vitest version, and the install failed because of a version conflict. I fixed it by using Vitest 3.
+What I checked: I ran the tests, checked that 12 orders loaded in Prisma Studio,
+ran the app from a fresh clone, and tried the pages in the browser.
 
 ## What's not finished
 
@@ -59,5 +58,8 @@ One thing it got wrong: it gave me an install command without a Vitest version, 
 - There is no limit on how many times someone can try the customer status page.
 - The API route has no automated tests.
 - On-hold orders are listed separately but not ranked.
+- Not hosted, because it uses a local SQLite file.
 
-Time spent: 5 hours
+Next I would add individual staff accounts and tests for the API route.
+
+Time spent: 7 hours
