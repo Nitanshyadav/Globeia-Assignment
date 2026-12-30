@@ -1,8 +1,16 @@
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { dueDate, getStatus, Service } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
+
+async function logout() {
+  "use server";
+  (await cookies()).delete("staff");
+  redirect("/login");
+}
 
 export default async function Home() {
   const orders = await db.order.findMany();
@@ -10,6 +18,7 @@ export default async function Home() {
   const count = (s: string) => statuses.filter((x) => x === s).length;
 
   return (
+    
     <main className="home">
       <section className="hero">
         <h1>PaperTrail</h1>
@@ -27,6 +36,9 @@ export default async function Home() {
         <Link className="card" href="/today"><h2>🎯 Today&apos;s 10</h2><p>See what to work on first.</p></Link>
         <Link className="card" href="/status"><h2>🔎 Customer status</h2><p>Check where an order stands.</p></Link>
       </section>
+      <form action={logout} style={{ textAlign: "center", marginTop: 24 }}>
+  <button>Log out</button>
+</form>
     </main>
   );
 }
